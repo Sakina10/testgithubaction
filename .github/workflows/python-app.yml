@@ -1,0 +1,33 @@
+name: Python CI #NAME OF THE WORKFLOW
+
+#Trigger the workflow on push or pull request events to the main branch
+on:
+    push: #Event that triggers the workflow when code is pushed to the repository
+        branches:
+            - main
+    pull_request: #Event that triggers the workflow when a pull request is opened or updated
+        branches:
+            - main
+#Define the jobs that will run as part of the workflow
+jobs:
+    test: #Name of the job
+        runs-on: ubuntu-latest #Specify the operating system for the job #Container
+        steps: #Steps to be executed in the job
+            - name: Checkout code #Steps to check out the code from the repository
+              uses: actions/checkout@v2 #Use the checkout action to get the code
+
+        #Set up Python environment
+            - name: Set up Python 
+              uses: actions/setup-python@v2
+              with:
+                python-version: '3.8'
+
+        #Install dependencies
+            - name: Install dependencies
+              run: |
+                python -m pip install --upgrade pip
+                pip install -r requirements.txt
+
+        #Run tests
+            - name: Run tests
+              run: pytest
